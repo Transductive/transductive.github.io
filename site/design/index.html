@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design · Transductive Open Source</title>
+    <meta name="description" content="Shared CSS, typography, colors, and components for Transductive project sites.">
+    <link rel="canonical" href="https://transductive.github.io/design/">
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/design/v1/project.css">
+    <link rel="stylesheet" href="/directory.css">
+    <script src="/design/guide.js" defer></script>
+</head>
+<body>
+<nav aria-label="Main">
+    <a href="/">Projects</a>
+    <a href="/design/" aria-current="page">Design</a>
+    <a href="https://github.com/Transductive">GitHub</a>
+    <a class="brand" href="/">transductive<span>.</span></a>
+</nav>
+<main>
+    <header>
+        <h1>Design<span>.</span></h1>
+        <p>The colors, typography, and layouts shared by Transductive’s open source sites. The examples below use the same CSS you can copy into a project.</p>
+        <div class="links">
+            <a href="v1/transductive.css">Colors &amp; fonts ↗</a>
+            <a href="v1/project.css">Project CSS ↗</a>
+            <a href="https://github.com/Transductive/transductive.github.io/tree/main/site/design/v1">View source ↗</a>
+        </div>
+    </header>
+
+    <section aria-labelledby="palette">
+        <div class="heading">
+            <h2 id="palette">Colors</h2>
+            <span>Light &amp; dark · v1</span>
+        </div>
+        <p>The palette follows your system theme. Select a swatch to copy its CSS variable.</p>
+        <ul class="swatches">
+            <li><button type="button"><i style="background:var(--paper)"></i>--paper</button></li>
+            <li><button type="button"><i style="background:var(--panel)"></i>--panel</button></li>
+            <li><button type="button"><i style="background:var(--ink)"></i>--ink</button></li>
+            <li><button type="button"><i style="background:var(--quiet)"></i>--quiet</button></li>
+            <li><button type="button"><i style="background:var(--rule)"></i>--rule</button></li>
+            <li><button type="button"><i style="background:var(--accent)"></i>--accent</button></li>
+            <li><button type="button"><i style="background:var(--accent-ink)"></i>--accent-ink</button></li>
+            <li><button type="button"><i style="background:var(--wash)"></i>--wash</button></li>
+        </ul>
+        <p id="copy-status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="type">
+        <div class="heading">
+            <h2 id="type">Typography</h2>
+            <a href="v1/fonts/dm-sans-OFL.txt">DM Sans license ↗</a>
+        </div>
+        <div class="specimen guide">
+            <strong>Transductive<span>.</span></strong>
+            <p>DM Sans sets the headings and body copy. Keep project descriptions short enough to scan at a glance.</p>
+            <code>IBM Plex Mono · 400 / 600 · 0123456789</code>
+        </div>
+        <p class="guide">Use IBM Plex Mono for code, navigation, and measurements. <a href="v1/fonts/plex-mono-OFL.txt">Font license ↗</a></p>
+    </section>
+
+    <section id="usage" aria-labelledby="start">
+        <div class="heading">
+            <h2 id="start">Use the styles</h2>
+            <a href="https://github.com/Transductive/transductive.github.io#shared-design">Sync instructions ↗</a>
+        </div>
+        <p>Copy the contents of <code>design/v1/</code> to your static directory. Keep the fonts folder next to the CSS. Load <code>project.css</code> for the full project layout, or <code>transductive.css</code> for the palette and fonts alone.</p>
+        <div class="snippet">
+            <header>
+                <span>HTML</span>
+                <button type="button" aria-label="Copy HTML" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre><code>&lt;link rel="stylesheet" href="project.css"&gt;
+&lt;main&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Project&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;
+        &lt;p&gt;Describe what someone can do with this project.&lt;/p&gt;
+    &lt;/header&gt;
+&lt;/main&gt;</code></pre>
+        </div>
+        <p>Add project-specific CSS after the shared styles. Use the default 740 px column for guides and examples, and leave the green accent for links, selections, and the wordmark.</p>
+    </section>
+</main>
+<footer>
+    <span>© 2026 Transductive</span>
+    <a href="/design/">Design</a>
+    <a href="https://github.com/Transductive/transductive.github.io">Source ↗</a>
+</footer>
+</body>
+</html>
