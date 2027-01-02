@@ -3,7 +3,7 @@
   "producer": "https://github.com/Transductive/lakecursor",
   "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent",
   "dataset": {
-    "namespace": "https://readers.example/install/west",
+    "namespace": "lakecursor://west",
     "name": "refunds",
     "facets": {
       "version": {

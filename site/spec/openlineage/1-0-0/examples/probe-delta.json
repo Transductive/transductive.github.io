@@ -3,14 +3,14 @@
   "producer": "https://github.com/Transductive/probe",
   "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent",
   "dataset": {
-    "namespace": "unitycatalog://analytics.example",
-    "name": "production.sales.returns",
+    "namespace": "https://catalog.example/warehouse/production",
+    "name": "sales.returns",
     "facets": {
       "catalog": {
         "_producer": "https://github.com/Transductive/probe",
         "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/CatalogDatasetFacet.json#/$defs/CatalogDatasetFacet",
         "framework": "delta",
-        "type": "unity",
+        "type": "delta",
         "name": "production"
       },
       "version": {

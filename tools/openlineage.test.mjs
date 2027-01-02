@@ -29,6 +29,11 @@ for (const [format, version] of [["iceberg", "452"], ["delta", "198"]]) {
             assert.equal(identity._producer, event.producer);
             assert.equal(identity._schemaURL, uri + pointer);
             assert.equal(identity.format, format);
+            if (source === "lakecursor") {
+                assert.match(namespace, /^lakecursor:\/\/[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
+            } else {
+                assert.equal(facets.catalog.type, format === "iceberg" ? "rest" : "delta");
+            }
             assert.match(identity.nativeId, new RegExp(definition.properties.nativeId.pattern));
             assert.notEqual(identity.nativeId, definition.properties.nativeId.not.const);
             assert.equal(facets.version.datasetVersion, version);
