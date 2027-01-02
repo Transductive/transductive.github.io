@@ -1,0 +1,29 @@
+{
+  "eventTime": "2026-12-03T10:00:00Z",
+  "producer": "https://github.com/Transductive/probe",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent",
+  "dataset": {
+    "namespace": "unitycatalog://analytics.example",
+    "name": "production.sales.returns",
+    "facets": {
+      "catalog": {
+        "_producer": "https://github.com/Transductive/probe",
+        "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/CatalogDatasetFacet.json#/$defs/CatalogDatasetFacet",
+        "framework": "delta",
+        "type": "unity",
+        "name": "production"
+      },
+      "version": {
+        "_producer": "https://github.com/Transductive/probe",
+        "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DatasetVersionDatasetFacet.json#/$defs/DatasetVersionDatasetFacet",
+        "datasetVersion": "198"
+      },
+      "transductive_tableIdentity": {
+        "_producer": "https://github.com/Transductive/probe",
+        "_schemaURL": "https://transductive.github.io/spec/openlineage/1-0-0/TransductiveTableIdentityDatasetFacet.json#/$defs/TransductiveTableIdentityDatasetFacet",
+        "format": "delta",
+        "nativeId": "08f29436-4f79-411c-b15b-8c90409967cb"
+      }
+    }
+  }
+}

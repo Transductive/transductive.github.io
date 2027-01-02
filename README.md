@@ -18,6 +18,10 @@ This repository publishes the organization homepage and the shared design files.
 
 Edit [site/index.html](site/index.html) to update a description, category, search keywords, or link. Use the project’s repository name as its row ID and keep the website, documentation, and source links in that order. When adding a project, update the expected list in [tools/site.test.mjs](tools/site.test.mjs). The directory and links work without JavaScript.
 
+## Plugin Interoperability
+
+The [OpenLineage table identity specification](site/spec/openlineage/README.md) provides a versioned dataset facet and paired Iceberg and Delta Lake examples for connector authors.
+
 ## Shared design
 
 [site/design/v1/](site/design/v1/) is the source for the shared styles. The [live guide](https://transductive.github.io/design/) renders these files directly.

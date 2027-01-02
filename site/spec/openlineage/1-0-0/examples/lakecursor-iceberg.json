@@ -1,0 +1,22 @@
+{
+  "eventTime": "2026-12-03T10:00:00Z",
+  "producer": "https://github.com/Transductive/lakecursor",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent",
+  "dataset": {
+    "namespace": "https://readers.example/install/west",
+    "name": "orders-stream",
+    "facets": {
+      "version": {
+        "_producer": "https://github.com/Transductive/lakecursor",
+        "_schemaURL": "https://openlineage.io/spec/facets/1-0-1/DatasetVersionDatasetFacet.json#/$defs/DatasetVersionDatasetFacet",
+        "datasetVersion": "452"
+      },
+      "transductive_tableIdentity": {
+        "_producer": "https://github.com/Transductive/lakecursor",
+        "_schemaURL": "https://transductive.github.io/spec/openlineage/1-0-0/TransductiveTableIdentityDatasetFacet.json#/$defs/TransductiveTableIdentityDatasetFacet",
+        "format": "iceberg",
+        "nativeId": "7d16f830-2a63-4fa1-a12d-92f046a19c8b"
+      }
+    }
+  }
+}

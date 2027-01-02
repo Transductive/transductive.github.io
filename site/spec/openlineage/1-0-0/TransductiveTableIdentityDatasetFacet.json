@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://transductive.github.io/spec/openlineage/1-0-0/TransductiveTableIdentityDatasetFacet.json",
+  "$defs": {
+    "TransductiveTableIdentityDatasetFacet": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetFacet"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "_schemaURL": {
+              "const": "https://transductive.github.io/spec/openlineage/1-0-0/TransductiveTableIdentityDatasetFacet.json#/$defs/TransductiveTableIdentityDatasetFacet"
+            },
+            "format": {
+              "enum": [
+                "iceberg",
+                "delta"
+              ]
+            },
+            "nativeId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "not": {
+                "const": "00000000-0000-0000-0000-000000000000"
+              }
+            }
+          },
+          "required": [
+            "format",
+            "nativeId"
+          ]
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "transductive_tableIdentity": {
+      "$ref": "#/$defs/TransductiveTableIdentityDatasetFacet"
+    }
+  }
+}
