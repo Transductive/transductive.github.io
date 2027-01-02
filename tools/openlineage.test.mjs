@@ -10,6 +10,19 @@ const uri = "https://transductive.github.io/" + base + type + ".json";
 const pointer = "#/$defs/" + type;
 const definition = schema.$defs[type].allOf[1];
 
+function validIdentifier(value) {
+    return value.length > 0 && Buffer.byteLength(value) <= 512 &&
+        value.trim() === value && !/\p{Cc}/u.test(value);
+}
+
+test("the identifier profile counts the final UTF-8 bytes", () => {
+    for (const item of read("identifier-cases.json")) {
+        const value = item.repeat.repeat(item.count) + item.suffix;
+        assert.equal(Buffer.byteLength(value), item.bytes, item.label);
+        assert.equal(validIdentifier(value), item.accepted, item.label);
+    }
+});
+
 test("the v1 facet resolves at its canonical pointer", () => {
     assert.equal(schema.$id, uri);
     assert.equal(schema.properties.transductive_tableIdentity.$ref, pointer);
@@ -24,6 +37,7 @@ for (const [format, version] of [["iceberg", "452"], ["delta", "198"]]) {
         const observations = ["probe", "lakecursor"].map(source => {
             const event = read("examples/" + source + "-" + format + ".json");
             const { namespace, name, facets } = event.dataset;
+            assert.ok(validIdentifier(namespace) && validIdentifier(name));
             const identity = facets.transductive_tableIdentity;
             assert.equal(event.schemaURL, "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/DatasetEvent");
             assert.equal(identity._producer, event.producer);

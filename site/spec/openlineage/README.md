@@ -19,6 +19,12 @@ https://transductive.github.io/spec/openlineage/1-0-0/TransductiveTableIdentityD
 
 Read [Iceberg's table UUID](https://iceberg.apache.org/spec/#table-metadata-fields) or [Delta Lake's metadata ID](https://github.com/delta-io/delta/blob/master/PROTOCOL.md#change-metadata) from the resolved metadata. Omit the identity facet when the ID is unavailable. Preserve the OpenLineage namespace and name. Use the standard [version facet](https://openlineage.io/docs/spec/facets/dataset-facets/version_facet/) for a known snapshot ID or log version as an exact decimal string. Zero is a valid Delta version. An empty Iceberg table can have an ID before its first snapshot.
 
+## Dataset Identifiers
+
+For interoperability between Transductive plugins, use 1 to 512 UTF-8 bytes **each** for the namespace and final dataset name, with no surrounding whitespace or control characters. Count after qualification and quoting, before JSON escaping. Reject an oversized projection without truncation. A connector may have tighter native naming rules. This limit applies to the plugin profile and leaves the general OpenLineage specification and native catalog APIs unchanged.
+
+The [boundary cases](1-0-0/identifier-cases.json) apply independently to both fields. Repeat the `repeat` string `count` times and append `suffix`. Check the byte length and expected profile acceptance.
+
 ## Interoperability Examples
 
 Compare these synthetic DatasetEvents independently of any running service.
