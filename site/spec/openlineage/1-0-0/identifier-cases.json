@@ -1,0 +1,11 @@
+[
+  {"label":"ASCII boundary","repeat":"a","count":512,"suffix":"","bytes":512,"accepted":true},
+  {"label":"One byte too long","repeat":"a","count":513,"suffix":"","bytes":513,"accepted":false},
+  {"label":"Multibyte boundary","repeat":"é","count":256,"suffix":"","bytes":512,"accepted":true},
+  {"label":"Multibyte overflow","repeat":"é","count":256,"suffix":"x","bytes":513,"accepted":false},
+  {"label":"Quoted final name","repeat":"a","count":505,"suffix":".\"a\"\"b\"","bytes":512,"accepted":true},
+  {"label":"Quoted final name overflow","repeat":"a","count":506,"suffix":".\"a\"\"b\"","bytes":513,"accepted":false},
+  {"label":"Empty","repeat":"a","count":0,"suffix":"","bytes":0,"accepted":false},
+  {"label":"Trailing space","repeat":"a","count":1,"suffix":" ","bytes":2,"accepted":false},
+  {"label":"Control character","repeat":"a","count":1,"suffix":"\nX","bytes":3,"accepted":false}
+]

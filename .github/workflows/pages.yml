@@ -27,7 +27,7 @@ jobs:
         run: |
           node --check site/directory.js
           node --check site/design/guide.js
-          node --test tools/site.test.mjs
+          node --test tools/*.test.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
